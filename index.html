@@ -1,0 +1,624 @@
+<!doctype html>
+<html lang="uz">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Pizzaro - Fast - Food & Restaurant (Online)</title>
+
+  <!-- Fonts: Pacifico for logo, Inter for others -->
+  <link href="https://fonts.googleapis.com/css2?family=Pacifico&family=Inter:wght@300;600;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+  <link rel="icon" type="image/png" href="https://pizzeriazabrasa.netlify.app/img/pizza.png" alt="Pizzaro logo">
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.1/css/all.min.css">
+  
+<link rel="stylesheet" href="style.css">
+
+</head>
+<body>
+  <header class="site-header">
+    <div class="container">
+      <div class="top-row">
+        <div class="logo" aria-label="Pizzaro logo">Pizzaro</div>
+
+        <nav class="main-nav" aria-label="Asosiy menyu">
+          <a href="#">Order Online</a>
+          <a href="#">Pages ▾</a>
+          <a href="#">News</a>
+          <a href="#">Store Locator</a>
+        </nav>
+
+        <div class="right-actions" role="group" aria-label="Call and cart">
+          <div class="call-block" aria-hidden="false">
+            <div class="small" style="color:var(--phone-yellow)">Call and Order in</div>
+            <div style="display:flex; align-items:center; justify-content:flex-end; gap:8px;">
+              <div class="city" style="color:var(--muted-white-2)">London ▾</div>
+            </div>
+            <div class="phone-number">54 548 779 654</div>
+          </div>
+
+          <div style="position:relative;">
+    <button class="cart-btn" aria-label="Your cart is empty" id="cartBtn" type="button" aria-haspopup="dialog" aria-expanded="false" aria-controls="cartDropdown">
+      <!-- scooter icon (white stroke kept visually like image) -->
+      <svg class="cart-icon" viewBox="0 0 64 40" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+        <path d="M6 30h10l6-12h20l6 12h6" stroke="#fff" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
+        <circle cx="22" cy="32" r="4" stroke="#fff" stroke-width="2.6" />
+        <circle cx="50" cy="32" r="4" stroke="#fff" stroke-width="2.6" />
+        <path d="M40 8c4 0 8 0 12 4" stroke="#fff" stroke-width="2.6" stroke-linecap="round"/>
+      </svg>
+
+      <span class="cart-text">Your Cart is Empty</span>
+      <span class="cart-count" id="cartCount">0</span>
+
+      <!-- Zig-zag white underline using inline SVG -->
+      <svg class="cart-underline" viewBox="0 0 200 8" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+        <polyline points="0,6 6,0 12,6 18,0 24,6 30,0 36,6 42,0 48,6 54,0 60,6 66,0 72,6 78,0 84,6 90,0 96,6 102,0 108,6 114,0 120,6 126,0 132,6 138,0 144,6 150,0 156,6 162,0 168,6 174,0 180,6 186,0 192,6 198,0" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round"/>
+      </svg>
+    </button>
+
+    <!-- Dropdown controlled by the above button -->
+    <div class="cart-dropdown" id="cartDropdown" role="dialog" aria-label="Your cart" aria-hidden="true">
+      <h4>Your Cart</h4>
+      <div id="cartContent"><div class="empty">Your cart is empty</div></div>
+      <div class="cart-total" id="cartTotal" style="display:none;"></div>
+    </div>
+  </div>
+        </div>
+      </div>
+
+      <div class="divider" role="presentation"></div>
+
+      <nav class="category-bar" aria-label="Kategoriyalar">
+        <!-- Pizza -->
+       <a class="cat-item" href="#">
+         <i class="fa-solid fa-pizza-slice" style="font-size:32px;color:#fff"></i>
+         <span class="cat-label">Pizza</span>
+       </a>
+
+        <!-- Burgers -->
+        <a class="cat-item" href="#">
+         <i class="fa-solid fa-burger" style="font-size:32px;color:#fff"></i>
+         <span class="cat-label">Burger</span>
+        </a>
+
+        <!-- Salads -->
+        <a class="cat-item" href="#">
+         <i class="fa-solid fa-bacon" style="font-size:32px;color:#fff"></i>
+         <span class="cat-label">Salads</span>
+        </a>
+
+        <!-- Tacos -->
+        <a class="cat-item" href="#">
+         <i class="fa-solid fa-bowl-food" style="font-size:32px;color:#fff"></i>
+         <span class="cat-label">Tacos</span>
+        </a>
+
+        <!-- Wraps -->
+        <a class="cat-item" href="#">
+         <i class="fa-solid fa-bread-slice" style="font-size:32px;color:#fff"></i>
+         <span class="cat-label">Wraps</span>
+        </a>
+
+        <!-- Fries -->
+        <a class="cat-item" href="#">
+         <i class="fa-solid fa-plate-wheat" style="font-size:32px;color:#fff"></i>
+         <span class="cat-label">Salads</span>
+        </a>
+
+        <!-- More: Salads (again as in image) -->
+       <a class="cat-item" href="#">
+         <i class="fa-solid fa-drumstick-bite" style="font-size:32px;color:#fff"></i>
+         <span class="cat-label">Fries</span>
+        </a>
+
+        <!-- Drinks -->
+        <a class="cat-item" href="#">
+         <i class="fa-solid fa-bottle-water" style="font-size:32px;color:#fff"></i>
+         <span class="cat-label">Drink</span>
+        </a>
+
+      </nav>
+    </div>
+  </header>
+
+  <section id="heroSlider" class="hero-slider" aria-roledescription="carousel">
+  <div class="hero-slide is-active" data-index="0" style="background-image:url('https://images.unsplash.com/photo-1504674900247-0877df9cc836?auto=format&fit=crop&w=1950&q=80');">
+    <div class="hero-caption"><div class="caption-sub">EXCLUSIVE OFFER</div><div class="caption-title">Veggie Fun<br>Delicious Summer!</div></div>
+  </div>
+  <div class="hero-slide" data-index="1" style="background-image:url('./Images/Pizza-menu.jpg');">
+    <div class="hero-caption"><div class="caption-sub">LIMITED TIME</div><div class="caption-title">Hot Pizza<br>Fresh & Crispy!</div></div>
+  </div>
+  <div class="hero-slide" data-index="2" style="background-image:url('https://amfbakery.com/wp-content/uploads/2019/10/shutterstock_225746485-1-scaled.jpg');">
+    <div class="hero-caption"><div class="caption-sub">NEW!</div><div class="caption-title">Tasty Burgers<br>Try Today!</div></div>
+  </div>
+  <div class="hero-slide" data-index="3" style="background-image:url('https://image.winudf.com/v2/image1/YXBwLmdvb2RmdWxyZWNpcGVzX3NjcmVlbl8wXzE1NDU1MTAyMTJfMDk2/screen-0.jpg?fakeurl=1&type=.jpg');">
+    <div class="hero-caption"><div class="caption-sub">NEW!</div><div class="caption-title">Our New EXCLUSIVE: Pizza<br>Try Today!</div></div>
+  </div>
+  <div class="hero-slide" data-index="4" style="background-image:url('https://i.pinimg.com/1200x/c2/4a/84/c24a840ebcf04db221aa0ffb19caf2b4.jpg');">
+    <div class="hero-caption"><div class="caption-sub">NEW!</div><div class="caption-title">Our New EXCLUSIVE<br>Try Today!</div></div>
+  </div>
+
+  <div class="hero-dots" role="tablist" aria-label="Slide indicators">
+    <button class="hero-dot is-active" aria-label="Go to slide 1" role="tab" aria-selected="true"></button>
+    <button class="hero-dot" aria-label="Go to slide 2" role="tab" aria-selected="false"></button>
+    <button class="hero-dot" aria-label="Go to slide 3" role="tab" aria-selected="false"></button>
+    <button class="hero-dot" aria-label="Go to slide 4 " role="tab" aria-selected="false"></button>
+    <button class="hero-dot" aria-label="Go to slide 5 " role="tab" aria-selected="false"></button>
+  </div>
+</section>
+
+<section class="next-section" aria-label="Next content grid">
+  <!-- Left large card -->
+  <article class="card" style="min-height:520px;">
+    <img class="media" src="https://avatars.mds.yandex.net/i?id=215f6908ec69d49a1a4aabd95a33cc05_l-16434058-images-thumbs&n=13" alt="Grilled chicken pizza">
+    <div class="overlay" aria-hidden="true"></div>
+    <div class="caption" aria-hidden="true">
+      <div class="kicker">Grilled Chicken</div>
+      <div class="title">Summer Pizza</div>
+      <button class="hot">HOT & SPICY</button>
+    </div>
+  </article>
+
+  <!-- Right grid -->
+  <div class="right-grid">
+    <article class="item">
+      <img class="media" src="./Images/grid_4.jpg" alt="Free fries">
+      <div class="overlay" aria-hidden="true"></div>
+      <div class="caption" aria-hidden="true">
+        <div class="title">Free Fries</div>
+      </div>
+    </article>
+
+    <article class="item">
+      <img class="media" src="./Images/grid_3.jpg" alt="Iced coffee">
+      <div class="overlay" aria-hidden="true"></div>
+      <div class="caption" aria-hidden="true">
+        <div class="title">Iced Coffee</div>
+      </div>
+    </article>
+
+    <article class="item large">
+      <img class="media" src="./Images/grid_2.jpg" alt="Burger">
+      <div class="overlay" aria-hidden="true"></div>
+      <div class="caption" aria-hidden="true">
+        <div class="title">Tasty Burger</div>
+      </div>
+    </article>
+  </div>
+</section>
+
+<!-- TABS -->
+<nav id="tabs" role="tablist" aria-label="Menu tabs">
+  <div id="tab-wraps" data-tab="wraps" role="tab" tabindex="0">Wraps</div>
+  <div id="tab-pizza" data-tab="pizza" role="tab" tabindex="0" data-active="true">Pizza Sets</div>
+  <div id="tab-burgers" data-tab="burgers" role="tab" tabindex="0">Burgers</div>
+</nav>
+
+<!-- GRID of items -->
+<section id="grid" aria-live="polite">
+  <article id="item-1" data-category="pizza">
+    <span><img src="https://www.soupstock.in/system/files/images/08/07/shutterstock_697347319.jpg" alt="Summer Pizza"></span>
+    <h3>Summer Pizza</h3>
+    <p>Shrimp, Red Capsicum, Green Capsicum, Onion, Chilli flakes</p>
+    <div><button data-name="Summer Pizza" data-price="12.99" data-img="https://www.soupstock.in/system/files/images/08/07/shutterstock_697347319.jpg">Add to cart</button></div>
+  </article>
+
+  <article id="item-2" data-category="pizza">
+    <span><img src="https://images.unsplash.com/photo-1565299624946-b28f40a0ae38?auto=format&fit=crop&w=800&q=60" alt="Apricot Chicken"></span>
+    <h3>Apricot Chicken</h3>
+    <p>Crispy bacon, tasty ham, pineapple, onion and stretchy mozzarella</p>
+    <div><button data-name="Apricot Chicken" data-price="14.50" data-img="https://images.unsplash.com/photo-1565299624946-b28f40a0ae38?auto=format&fit=crop&w=200&q=60">Add to cart</button></div>
+  </article>
+
+  <article id="item-3" data-category="pizza">
+    <span><img src="https://www.zastavki.com/pictures/originals/2023/Food___Pizza_Italian_pizza_with_vegetables_on_the_table_158313_.jpg" alt="Pepperoni Pizza"></span>
+    <h3>Pepperoni Pizza</h3>
+    <p>Olive oil, garlic, mozzarella, cheese, mushrooms, green olives</p>
+    <div><button data-name="Pepperoni Pizza" data-price="13.00" data-img="https://www.zastavki.com/pictures/originals/2023/Food___Pizza_Italian_pizza_with_vegetables_on_the_table_158313_.jpg">Add to cart</button></div>
+  </article>
+
+  <article id="item-4" data-category="burgers" style="display:none;">
+    <span><img src="https://images.unsplash.com/photo-1550547660-d9450f859349?auto=format&fit=crop&w=800&q=60" alt="Tasty Burger"></span>
+    <h3>Tasty Burger</h3>
+    <p>Beef patty, cheddar cheese, lettuce, tomato</p>
+    <div><button data-name="Tasty Burger" data-price="9.50" data-img="https://images.unsplash.com/photo-1550547660-d9450f859349?auto=format&fit=crop&w=800&q=60">Add to cart</button></div>
+  </article>
+
+  <article id="item-5" data-category="burgers" style="display:none;">
+    <span><img src="https://burgerhouse.by/wp-content/uploads/2020/06/6.jpg" alt="Double Cheese"></span>
+    <h3>Double Cheese</h3>
+    <p>Two patties, double cheese, pickles</p>
+    <div><button data-name="Double Cheese" data-price="11.00" data-img="https://burgerhouse.by/wp-content/uploads/2020/06/6.jpg">Add to cart</button></div>
+  </article>
+
+  <article id="item-6" data-category="burgers" style="display:none;">
+    <span><img src="https://i0.wp.com/flipdish.imgix.net/QFuuslGWWVR9H2r4p7B3RnSIlUM.jpg?ssl=1" alt="Double Cheese"></span>
+    <h3>Double Cheese Hamburger</h3>
+    <p>Two patties, double cheese, pickles</p>
+    <div><button data-name="Double Cheese Hamburger" data-price="11.00" data-img="https://i0.wp.com/flipdish.imgix.net/QFuuslGWWVR9H2r4p7B3RnSIlUM.jpg?ssl=1">Add to cart</button></div>
+  </article>
+
+  <article id="item-7" data-category="wraps" style="display:none;">
+    <span><img src="https://www.mashed.com/img/gallery/subways-new-flatbread-wraps-review-a-heartier-alternative-to-other-fast-food-wraps/l-intro-1712706595.jpg" alt="Chicken Wrap"></span>
+    <h3>Chicken Wrap</h3>
+    <p>Grilled chicken, lettuce, sauce</p>
+    <div><button data-name="Chicken Wrap" data-price="7.50" data-img="https://www.mashed.com/img/gallery/subways-new-flatbread-wraps-review-a-heartier-alternative-to-other-fast-food-wraps/l-intro-1712706595.jpg">Add to cart</button></div>
+  </article>
+
+  <article id="item-8" data-category="wraps" style="display:none;">
+    <span><img src="https://avatars.mds.yandex.net/i?id=32d258bf4cb03ac766b8d55c1fd43002-4229812-images-thumbs&n=13" alt="Veggie Wrap"></span>
+    <h3>Veggie Wrap</h3>
+    <p>Roasted veggies, hummus</p>
+    <div><button data-name="Veggie Wrap" data-price="6.50" data-img="https://images.unsplash.com/photo-1600891964599-f61ba0e24092?auto=format&fit=crop&w=200&q=60">Add to cart</button></div>
+  </article>
+
+  <article id="item-9" data-category="wraps" style="display:none;">
+    <span><img src="https://i.pinimg.com/originals/ae/d1/1b/aed11b565dd50a2729efb1a1a634bbce.jpg" alt="Veggie Wrap"></span>
+    <h3>Chicken</h3>
+    <p>Roasted veggies, hummus</p>
+    <div><button data-name="Chicken" data-price="6.50" data-img="https://images.unsplash.com/photo-1600891964599-f61ba0e24092?auto=format&fit=crop&w=200&q=60">Add to cart</button></div>
+  </article>
+</section>
+
+<!-- Pizza banner -->
+
+<section id="hero" aria-label="Pizza of the day banner">
+  <img class="side-img" src="https://static.vecteezy.com/system/resources/previews/030/033/287/non_2x/pizza-pepperoni-banner-free-space-text-mockup-fast-food-top-view-empty-professional-phonography-photo.jpg" alt="Pizza left">
+
+  <div class="container-banner">
+     <div class="kicker-banner">FREE DELIVERY WITH</div>
+    <div class="divider-banner" aria-hidden="true"></div>
+
+    <h1 class="banner-pizza">Pizza of The Day</h1>
+
+    <div class="content-now" style="margin-top:6px;">
+      <div class="price-now">
+        <div class="price-banner" aria-hidden="true">
+          <span class="currency">£</span>
+          <span class="main">9.</span>
+          <span class="cents">99</span>
+          <span style="font-size:12px; margin-left:6px; align-self:flex-end; opacity:0.9">each</span>
+        </div>
+
+        <div class="list info-card" aria-hidden="true" style="text-align:left">
+          <ul>
+            <li>- Chicken Hawaii</li>
+            <li>- Summer Pizza</li>
+            <li>- Veggie Lover</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+
+    <div class="cta">
+      <button class="cta-btn">Order Now</button>
+    </div>
+  </div>
+</section>
+
+<nav id="tabs-2">
+  <div id="tab-pizza-2" data-tab="pizza" role="tab">Goes Great With</div>
+</nav>
+
+<!-- GRID of items -->
+<section id="grid-2">
+  <article id="item-1" data-category="pizza">
+    <span><img src="https://gas-kvas.com/grafic/uploads/posts/2023-09/1695870660_gas-kvas-com-p-kartinki-pitstsa-29.jpg" alt="Summer Pizza"></span>
+    <h3>Peperroni Pizza</h3>
+    <p>Shrimp, Red Capsicum, Green Capsicum, Onion, Chilli flakes</p>
+    <div><button data-name="Peperroni Pizza" data-price="12.99" data-img="https://gas-kvas.com/grafic/uploads/posts/2023-09/1695870660_gas-kvas-com-p-kartinki-pitstsa-29.jpg">Add to cart</button></div>
+  </article>
+
+  <article id="item-2" data-category="pizza">
+    <span><img src="https://s1.1zoom.me/b5050/219/Fast_food_Pizza_Tomatoes_Wood_planks_562796_3840x2400.jpg" alt="Apricot Chicken"></span>
+    <h3>Trio Pizza</h3>
+    <p>Crispy bacon, tasty ham, pineapple, onion and stretchy mozzarella</p>
+    <div><button data-name="Trio Pizza" data-price="14.50" data-img="https://s1.1zoom.me/b5050/219/Fast_food_Pizza_Tomatoes_Wood_planks_562796_3840x2400.jpg">Add to cart</button></div>
+  </article>
+
+  <article id="item-3" data-category="pizza">
+    <span><img src="https://im.therecepts.com/recipes/2880/x/xqi_NJiQ09s_2880.jpg" alt="Pepperoni Pizza"></span>
+    <h3>Apricot Chicken</h3>
+    <p>Olive oil, garlic, mozzarella, cheese, mushrooms, green olives</p>
+    <div><button data-name="Apricot Chicken" data-price="13.00" data-img="https://im.therecepts.com/recipes/2880/x/xqi_NJiQ09s_2880.jpg">Add to cart</button></div>
+  </article>
+
+  <article id="item-4" data-category="pizza">
+    <span><img src="https://res.cloudinary.com/da4l0vwit/image/upload/u98tee221bgxmqogv1at" alt="Pepperoni Pizza"></span>
+    <h3>Italian Pizza</h3>
+    <p>Olive oil, garlic, mozzarella, cheese, mushrooms, green olives</p>
+    <div><button data-name="Italian Pizaa" data-price="13.00" data-img="https://res.cloudinary.com/da4l0vwit/image/upload/u98tee221bgxmqogv1at">Add to cart</button></div>
+  </article>
+</section>
+
+<section id="hero-2" aria-label="Pizza of the day banner">
+  <img class="side-img" src="https://template.canva.com/EAF7oZRAnxU/2/0/1600w-gkCQw4V0M2I.jpg" alt="Pizza left">
+
+  <div class="container-banner-2">
+    <div class="cta">
+      <div><button class="cta-btn" data-name="Peperroni Pizza" data-price="13.00" data-img="https://res.cloudinary.com/da4l0vwit/image/upload/u98tee221bgxmqogv1at">Add to cart</button></div>
+    </div>
+  </div>
+</section>
+
+<section class="footer-grid">
+  <div class="grid-footer">
+    <div class="grid-item">
+      <i class="fa-solid fa-mug-saucer"></i>
+      <h3>Best Quality</h3>
+      <p>Praesent pulvinar neque<br> pellentesque mattis pretium.</p>
+    </div>
+    <div class="grid-item">
+      <i class="fa-solid fa-bowl-food"></i>
+      <h3>On Time</h3>
+      <p>Praesent pulvinar neque<br> pellentesque mattis pretium.</p>
+    </div>
+    <div class="grid-item">
+      <i class="fa-solid fa-burger"></i>
+      <h3>MasterChefs</h3>
+      <p>Praesent pulvinar neque<br> pellentesque mattis pretium.</p>
+    </div>
+    <div class="grid-item">
+      <i class="fa-solid fa-money-bill-wheat"></i>
+      <h3>Best Quality</h3>
+      <p>Praesent pulvinar neque<br> pellentesque mattis pretium.</p>
+    </div>
+  </div>
+</section>
+
+<footer class="footer">
+  <div class="footer-item">
+    <div class="logo-footer">
+      <div class="footer-logo-tv">
+      <a href="#"><i class="fa-brands fa-facebook"></i></a>
+      <a href="#"><i class="fa-brands fa-twitter"></i></a>
+      <a href="#"><i class="fa-brands fa-instagram"></i></a>
+      <a href="#"><i class="fa-brands fa-youtube"></i></a>
+      <a href="#"><i class="fa-solid fa-rss"></i></a>
+    </div>
+      <div class="logo" aria-label="Pizzaro logo">Pizzaro</div>
+      <div class="footer-links">
+        <a href="#">Pizzaro Restaurant </a>
+        <a href="#">901-947 South Drive, Houston, TX 77057, USA</a>
+        <a href="#">Telephone: +1 555 1234 </a>
+        <a href="#">Fax: +1 555 4444</a>
+      </div>
+      <div class="footer-copyright">Copyright © 2017 Pizzaro Theme. All rights reserved.</div>
+      <div class="find-us">
+        <a href="#"><i class="fa-solid fa-map-marker-alt"></i>Find us on Map</a>
+      </div>
+    </div>
+  </div>
+</footer>
+
+  <script src="Java.js"></script>
+
+  <script>
+    (function(){
+    // Debugging logs to help see what's happening
+    console.log('[Slider] init start');
+    const slider = document.getElementById('heroSlider');
+    if(!slider){ console.error('[Slider] #heroSlider not found'); return; }
+
+    const slides = Array.from(slider.querySelectorAll('.hero-slide'));
+    const dots = Array.from(slider.querySelectorAll('.hero-dot'));
+    if(slides.length === 0){ console.error('[Slider] no .hero-slide elements found'); return; }
+    if(dots.length !== slides.length){ console.warn('[Slider] dots count != slides count', dots.length, slides.length); }
+
+    let activeIndex = slides.findIndex(s => s.classList.contains('is-active'));
+    if(activeIndex === -1) activeIndex = 0;
+    console.log(`[Slider] starting activeIndex = ${activeIndex}`);
+
+    const INTERVAL = 5000; // 10s
+    let timer = null;
+
+    function setActive(index){
+      index = (index + slides.length) % slides.length;
+      if(index === activeIndex){
+        console.log('[Slider] setActive: already active', index);
+        return;
+      }
+      console.log('[Slider] changing ->', activeIndex, 'to', index);
+      slides[activeIndex].classList.remove('is-active');
+      if(dots[activeIndex]) { dots[activeIndex].classList.remove('is-active'); dots[activeIndex].setAttribute('aria-selected','false'); }
+
+      activeIndex = index;
+
+      slides[activeIndex].classList.add('is-active');
+      if(dots[activeIndex]) { dots[activeIndex].classList.add('is-active'); dots[activeIndex].setAttribute('aria-selected','true'); }
+    }
+
+    function next(){
+      setActive(activeIndex + 1);
+    }
+
+    function start(){
+      stop();
+      timer = setInterval(next, INTERVAL);
+      console.log('[Slider] auto start interval', INTERVAL);
+    }
+    function stop(){
+      if(timer){ clearInterval(timer); timer = null; console.log('[Slider] auto stopped'); }
+    }
+
+    // Dot click
+    dots.forEach((d,i)=> d.addEventListener('click', ()=>{
+      console.log('[Slider] dot click', i);
+      setActive(i);
+      start(); // restart auto
+    }));
+
+    // Pause on hover
+    slider.addEventListener('mouseenter', stop);
+    slider.addEventListener('mouseleave', start);
+
+    // ensure the script runs after the DOM is ready or slides exist
+    start();
+    console.log('[Slider] init complete');
+  })();
+
+
+  // DOM (sizniki bilan bir xil)
+const cartBtn = document.getElementById('cartBtn');
+const cartDropdown = document.getElementById('cartDropdown');
+const cartContent = document.getElementById('cartContent');
+const cartTotal = document.getElementById('cartTotal');
+const cartCount = document.getElementById('cartCount');
+const cartText = document.querySelector('.cart-text');
+const addBtns = document.querySelectorAll('button[data-name]');
+
+// Cart data (boshlang'ich bo'sh; keyinchalik loadCart() to'ldiradi)
+let cart = {}; // format: { name: { price: Number, qty: Number, img: String } }
+
+function format(n){ return n.toFixed(2); }
+
+// --- localStorage helpers ---
+const STORAGE_KEY = 'my_site_cart_v1'; // agar kerak bo'lsa versiya o'zgartiring
+
+function saveCart(){
+  try {
+    localStorage.setItem(STORAGE_KEY, JSON.stringify(cart));
+  } catch(err){
+    console.warn('localStorage write failed:', err);
+  }
+}
+
+function loadCart(){
+  try {
+    const raw = localStorage.getItem(STORAGE_KEY);
+    if(!raw) return;
+    const parsed = JSON.parse(raw);
+    // ensure numbers are numbers (defensive)
+    Object.keys(parsed).forEach(k=>{
+      const it = parsed[k];
+      parsed[k] = {
+        price: Number(it.price) || 0,
+        qty: Number(it.qty) || 0,
+        img: it.img || ''
+      };
+    });
+    cart = parsed;
+  } catch(err){
+    console.warn('localStorage read failed or invalid JSON:', err);
+  }
+}
+
+// Optional: clear cart (for debugging)
+// function clearCart(){ cart = {}; saveCart(); renderCart(); }
+
+// --- Render dropdown contents ---
+function renderCart(){
+  const names = Object.keys(cart);
+  cartContent.innerHTML = '';
+  if(names.length === 0){
+    cartContent.innerHTML = '<div class="empty">Your cart is empty</div>';
+    cartTotal.style.display = 'none';
+    cartCount.textContent = '0';
+    cartText.textContent = 'Your Cart is Empty';
+    return;
+  }
+
+  const list = document.createElement('div');
+  list.className = 'cart-items';
+  let total = 0, qty = 0;
+
+  names.forEach(name=>{
+    const it = cart[name];
+    total += it.price * it.qty;
+    qty += it.qty;
+
+    const row = document.createElement('div');
+    row.className = 'cart-row';
+    row.innerHTML = `
+      <div class="cart-line">
+        <img src="${it.img}" alt="${name}">
+        <div>
+          <div style="font-weight:700;">${name}</div>
+          <div style="font-size:13px;color:#666;">${it.qty} x $${format(it.price)}</div>
+        </div>
+      </div>
+      <div style="text-align:right;">
+        <div style="font-weight:700;">$${format(it.price * it.qty)}</div>
+        <div><button class="remove-btn" data-remove="${name}">Remove</button></div>
+      </div>
+    `;
+    list.appendChild(row);
+  });
+
+  cartContent.appendChild(list);
+  cartTotal.style.display = 'block';
+  cartTotal.textContent = 'Total: $' + format(total);
+  cartCount.textContent = String(qty);
+  cartText.textContent = `${qty} item${qty>1?'s':''} — $${format(total)}`;
+  
+  // attach remove handlers
+  cartContent.querySelectorAll('button[data-remove]').forEach(b=>{
+    b.addEventListener('click', ()=>{
+      const nm = b.dataset.remove;
+      delete cart[nm];
+      saveCart();      // save after change
+      renderCart();
+    });
+  });
+}
+
+// --- Add to cart handlers on page buttons ---
+addBtns.forEach(b=>{
+  b.addEventListener('click', ()=>{
+    const name = b.dataset.name;
+    const price = parseFloat(b.dataset.price) || 0;
+    const img = b.dataset.img || '';
+    if(!cart[name]) cart[name] = { price, qty: 0, img };
+    cart[name].qty += 1;
+    saveCart();   // save after change
+    renderCart();
+
+    // small feedback
+    const prev = b.innerHTML;
+    b.innerHTML = '✓ Added';
+    b.disabled = true;
+    setTimeout(()=>{ b.innerHTML = prev; b.disabled = false; }, 700);
+  });
+});
+
+// --- Toggle dropdown on cart button click ---
+cartBtn.addEventListener('click', (e)=>{
+  const show = cartDropdown.classList.toggle('visible');
+  cartBtn.setAttribute('aria-expanded', show ? 'true' : 'false');
+  cartDropdown.setAttribute('aria-hidden', show ? 'false' : 'true');
+  if(show) renderCart();
+  e.stopPropagation();
+});
+
+// Close on outside click
+document.addEventListener('click', (e)=>{
+  if(!cartDropdown.contains(e.target) && !cartBtn.contains(e.target)){
+    cartDropdown.classList.remove('visible');
+    cartBtn.setAttribute('aria-expanded', 'false');
+    cartDropdown.setAttribute('aria-hidden', 'true');
+  }
+});
+
+// Close on ESC
+document.addEventListener('keydown', (e)=>{
+  if(e.key === 'Escape'){
+    cartDropdown.classList.remove('visible');
+    cartBtn.setAttribute('aria-expanded', 'false');
+    cartDropdown.setAttribute('aria-hidden', 'true');
+  }
+});
+
+// --- Sync across tabs (optional but useful) ---
+window.addEventListener('storage', (evt)=>{
+  if(evt.key === STORAGE_KEY){
+    loadCart();     // reload cart from localStorage
+    renderCart();   // update UI
+  }
+});
+
+// --- Initial load from localStorage then render ---
+loadCart();
+renderCart();
+
+  </script>
+</body>
+</html>
