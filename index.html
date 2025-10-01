@@ -68,49 +68,42 @@
       <div class="divider" role="presentation"></div>
 
       <nav class="category-bar" aria-label="Kategoriyalar">
-        <!-- Pizza -->
+
        <a class="cat-item" href="#">
          <i class="fa-solid fa-pizza-slice" style="font-size:32px;color:#fff"></i>
          <span class="cat-label">Pizza</span>
        </a>
 
-        <!-- Burgers -->
         <a class="cat-item" href="#">
          <i class="fa-solid fa-burger" style="font-size:32px;color:#fff"></i>
          <span class="cat-label">Burger</span>
         </a>
 
-        <!-- Salads -->
         <a class="cat-item" href="#">
          <i class="fa-solid fa-bacon" style="font-size:32px;color:#fff"></i>
          <span class="cat-label">Salads</span>
         </a>
 
-        <!-- Tacos -->
         <a class="cat-item" href="#">
          <i class="fa-solid fa-bowl-food" style="font-size:32px;color:#fff"></i>
          <span class="cat-label">Tacos</span>
         </a>
 
-        <!-- Wraps -->
         <a class="cat-item" href="#">
          <i class="fa-solid fa-bread-slice" style="font-size:32px;color:#fff"></i>
          <span class="cat-label">Wraps</span>
         </a>
 
-        <!-- Fries -->
         <a class="cat-item" href="#">
          <i class="fa-solid fa-plate-wheat" style="font-size:32px;color:#fff"></i>
          <span class="cat-label">Salads</span>
         </a>
 
-        <!-- More: Salads (again as in image) -->
        <a class="cat-item" href="#">
          <i class="fa-solid fa-drumstick-bite" style="font-size:32px;color:#fff"></i>
          <span class="cat-label">Fries</span>
         </a>
 
-        <!-- Drinks -->
         <a class="cat-item" href="#">
          <i class="fa-solid fa-bottle-water" style="font-size:32px;color:#fff"></i>
          <span class="cat-label">Drink</span>
@@ -394,7 +387,6 @@
 
   <script>
     (function(){
-    // Debugging logs to help see what's happening
     console.log('[Slider] init start');
     const slider = document.getElementById('heroSlider');
     if(!slider){ console.error('[Slider] #heroSlider not found'); return; }
@@ -408,7 +400,7 @@
     if(activeIndex === -1) activeIndex = 0;
     console.log(`[Slider] starting activeIndex = ${activeIndex}`);
 
-    const INTERVAL = 5000; // 10s
+    const INTERVAL = 5000; 
     let timer = null;
 
     function setActive(index){
@@ -440,24 +432,20 @@
       if(timer){ clearInterval(timer); timer = null; console.log('[Slider] auto stopped'); }
     }
 
-    // Dot click
     dots.forEach((d,i)=> d.addEventListener('click', ()=>{
       console.log('[Slider] dot click', i);
       setActive(i);
-      start(); // restart auto
+      start(); 
     }));
 
-    // Pause on hover
     slider.addEventListener('mouseenter', stop);
     slider.addEventListener('mouseleave', start);
 
-    // ensure the script runs after the DOM is ready or slides exist
     start();
     console.log('[Slider] init complete');
   })();
 
 
-  // DOM (sizniki bilan bir xil)
 const cartBtn = document.getElementById('cartBtn');
 const cartDropdown = document.getElementById('cartDropdown');
 const cartContent = document.getElementById('cartContent');
@@ -466,13 +454,11 @@ const cartCount = document.getElementById('cartCount');
 const cartText = document.querySelector('.cart-text');
 const addBtns = document.querySelectorAll('button[data-name]');
 
-// Cart data (boshlang'ich bo'sh; keyinchalik loadCart() to'ldiradi)
-let cart = {}; // format: { name: { price: Number, qty: Number, img: String } }
+let cart = {}; 
 
 function format(n){ return n.toFixed(2); }
 
-// --- localStorage helpers ---
-const STORAGE_KEY = 'my_site_cart_v1'; // agar kerak bo'lsa versiya o'zgartiring
+const STORAGE_KEY = 'my_site_cart_v1'; 
 
 function saveCart(){
   try {
@@ -487,7 +473,6 @@ function loadCart(){
     const raw = localStorage.getItem(STORAGE_KEY);
     if(!raw) return;
     const parsed = JSON.parse(raw);
-    // ensure numbers are numbers (defensive)
     Object.keys(parsed).forEach(k=>{
       const it = parsed[k];
       parsed[k] = {
@@ -502,10 +487,6 @@ function loadCart(){
   }
 }
 
-// Optional: clear cart (for debugging)
-// function clearCart(){ cart = {}; saveCart(); renderCart(); }
-
-// --- Render dropdown contents ---
 function renderCart(){
   const names = Object.keys(cart);
   cartContent.innerHTML = '';
@@ -550,18 +531,16 @@ function renderCart(){
   cartCount.textContent = String(qty);
   cartText.textContent = `${qty} item${qty>1?'s':''} — $${format(total)}`;
   
-  // attach remove handlers
   cartContent.querySelectorAll('button[data-remove]').forEach(b=>{
     b.addEventListener('click', ()=>{
       const nm = b.dataset.remove;
       delete cart[nm];
-      saveCart();      // save after change
+      saveCart();     
       renderCart();
     });
   });
 }
 
-// --- Add to cart handlers on page buttons ---
 addBtns.forEach(b=>{
   b.addEventListener('click', ()=>{
     const name = b.dataset.name;
@@ -569,10 +548,9 @@ addBtns.forEach(b=>{
     const img = b.dataset.img || '';
     if(!cart[name]) cart[name] = { price, qty: 0, img };
     cart[name].qty += 1;
-    saveCart();   // save after change
+    saveCart();   
     renderCart();
 
-    // small feedback
     const prev = b.innerHTML;
     b.innerHTML = '✓ Added';
     b.disabled = true;
@@ -580,7 +558,6 @@ addBtns.forEach(b=>{
   });
 });
 
-// --- Toggle dropdown on cart button click ---
 cartBtn.addEventListener('click', (e)=>{
   const show = cartDropdown.classList.toggle('visible');
   cartBtn.setAttribute('aria-expanded', show ? 'true' : 'false');
@@ -589,7 +566,6 @@ cartBtn.addEventListener('click', (e)=>{
   e.stopPropagation();
 });
 
-// Close on outside click
 document.addEventListener('click', (e)=>{
   if(!cartDropdown.contains(e.target) && !cartBtn.contains(e.target)){
     cartDropdown.classList.remove('visible');
@@ -598,7 +574,6 @@ document.addEventListener('click', (e)=>{
   }
 });
 
-// Close on ESC
 document.addEventListener('keydown', (e)=>{
   if(e.key === 'Escape'){
     cartDropdown.classList.remove('visible');
@@ -607,15 +582,13 @@ document.addEventListener('keydown', (e)=>{
   }
 });
 
-// --- Sync across tabs (optional but useful) ---
 window.addEventListener('storage', (evt)=>{
   if(evt.key === STORAGE_KEY){
-    loadCart();     // reload cart from localStorage
-    renderCart();   // update UI
+    loadCart();     
+    renderCart();   
   }
 });
 
-// --- Initial load from localStorage then render ---
 loadCart();
 renderCart();
 

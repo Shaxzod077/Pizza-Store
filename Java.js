@@ -1,4 +1,3 @@
-// Tabs
   const tabNodes = document.querySelectorAll('#tabs [role="tab"]');
   const items = document.querySelectorAll('#grid article');
 
@@ -22,7 +21,6 @@
     });
   });
 
-  // initial show
   const activeTab = document.querySelector('#tabs [data-active="true"]') || document.getElementById('tab-pizza');
   showCategory(activeTab.dataset.tab);
 
